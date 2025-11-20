@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "git-split-commit"
+version = "0.1.0"
+description = "Break a git commit into multiple smaller commits"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    {name = "Mark Dominus", email = "mjd@plover.com"}
+]
+license = {text = "MIT"}
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+]
+
+[project.scripts]
+git-splitpatch = "git_split_commit.cli:splitpatch_main"
+git-split-commit = "git_split_commit.cli:split_commit_main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["git_split_commit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
